@@ -30,7 +30,7 @@ export default function App() {
     setEnrollments(e=>[...e,{studentId:STUDENTS[0].id,classId:id,enrolledAt:Date.now()}]);
   };
 
-  /* cancelEnrollment — enforces 48h refund policy.
+  /* cancelEnrollment — enforces 48h refunds.
      >48h since enrollment → full semester credit back.
      ≤48h → no refund, enrollment removed, note added to tx history. */
   const cancelEnrollment = (studentId, classId) => {
