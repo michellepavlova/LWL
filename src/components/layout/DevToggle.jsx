@@ -1,4 +1,4 @@
-import { ACC_MID, N } from "../../constants";
+import { ACC_MID, N } from "../../constants/theme";
 
 export function DevToggle({ role, setRole, open, setOpen }) {
   return (

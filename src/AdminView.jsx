@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Building, Send } from "lucide-react";
-import { N, L, ACC, ACC_BG, ACC_BD, ACC_MID, RED, RED_LT, AMB, AMB_LT,
-  CLASSES, STUDENTS, UPCOMING, fmt, pct, sortC, stFor,
-  Ico, Av, CapBar, Hr, Lbl, Btn, BackBtn, DateBadge, Tile,
-  H1, H2, TOAST_S, CSS } from "./constants";
+import { N, L, ACC, ACC_BG, ACC_BD, ACC_MID, RED, RED_LT, AMB, AMB_LT, H1, H2, TOAST_S } from "./constants/theme";
+import { CSS } from "./constants/styles";
+import { CLASSES, STUDENTS, UPCOMING } from "./data";
+import { fmt, pct, sortC, stFor } from "./utils";
+import { Ico, Av, CapBar, Hr, Lbl, Btn, BackBtn, DateBadge, Tile } from "./components/ui";
 import { Shell } from "./components/layout/Shell";
 
 export function AdminView({ counts, notes, classUpdates, addClassUpdate }) {

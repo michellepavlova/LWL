@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { ACC, ACC_BD, ACC_BG, CSS, fmt, Ico, N, RED, RED_LT } from "../../constants";
+import { ACC, ACC_BD, ACC_BG, N, RED, RED_LT } from "../../constants/theme";
+import { CSS } from "../../constants/styles";
+import { fmt } from "../../utils/format";
+import { Ico } from "../../components/ui/Icon";
 
 export function BalPill({ balance, balLow, goWallet }) {
   return (
