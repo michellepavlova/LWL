@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { CLASSES, STUDENTS, INIT_NOTES, INIT_CLASS_UPDATES, TX_INIT,
-  INIT_ENROLLMENTS, DevToggle } from "./constants";
+  INIT_ENROLLMENTS } from "./constants";
 import { ParentView } from "./ParentView";
 import { TeacherView } from "./TeacherView";
 import { AdminView } from "./AdminView";
+import { DevToggle } from "./components/layout/DevToggle";
 
 export default function App() {
   const [role,setRole]     = useState("Parent");
