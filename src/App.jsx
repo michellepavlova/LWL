@@ -65,7 +65,7 @@ export default function App() {
     <>
       {role==="Parent"  && <ParentView  {...pp}/>}
       {role==="Teacher" && <TeacherView {...pp}/>}
-      {role==="Admin"   && <AdminView   counts={counts} notes={notes} classUpdates={classUpdates} addClassUpdate={addClassUpdate}/>}
+      {role==="Admin"   && <AdminView   {...pp}/>}
       <DevToggle role={role} setRole={setRole} open={devOpen} setOpen={setDevOpen}/>
     </>
   );
