@@ -41,6 +41,9 @@ export { INIT_CLASS_UPDATES } from "./data/classUpdates";
 export { TX_INIT } from "./data/transactions";
 export { UPCOMING } from "./data/upcoming";
 export { NOW_MS, OVER48, UNDER48, INIT_ENROLLMENTS } from "./data/enrollments";
+export { Btn } from "./components/ui/Button";
+export { Av } from "./components/ui/Avatar";
+export { Lbl } from "./components/ui/Label";
 
 export const sortC = list => [...list].sort((a,b)=>pct(b.enrolled,b.capacity)-pct(a.enrolled,a.capacity));
 export const stFor = c => {
@@ -67,18 +70,6 @@ export const Ico = ({ name, size=16, color=N[600] }) => {
   return <C size={size} color={color} strokeWidth={1.5} style={{ display:"block", flexShrink:0 }}/>;
 };
 
-/* ─────────────────────────────────────────────
-   ATOMS
-───────────────────────────────────────────── */
-export const Av = ({ initials, color, size=36 }) => (
-  <div style={{ width:size, height:size, borderRadius:"50%", background:color, flexShrink:0,
-    display:"flex", alignItems:"center", justifyContent:"center",
-    fontSize:size*.3, fontWeight:500, color:"rgba(255,255,255,.95)",
-    fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
-    {initials}
-  </div>
-);
-
 export const CapBar = ({ enrolled, capacity }) => {
   const p = pct(enrolled, capacity);
   const c = p>=80 ? RED : p>=40 ? AMB : ACC_MID;
@@ -90,35 +81,6 @@ export const CapBar = ({ enrolled, capacity }) => {
 };
 
 export const Hr = () => <div style={{ height:1, background:N[50], margin:"12px 0" }}/>;
-
-/* WCAG-safe label — N[600] = 7:1 */
-export const Lbl = ({ children }) => (
-  <div style={{ fontSize:11, fontWeight:400, letterSpacing:"0.09em", textTransform:"uppercase",
-    color:N[600], marginBottom:8, fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
-    {children}
-  </div>
-);
-
-/* Buttons */
-export const Btn = ({ children, onClick, disabled, full, sm, v="lime" }) => {
-  const V = {
-    lime:  { bg:ACC,   fg:"#fff", border:"none"               },
-    dark:  { bg:N[900],fg:"#fff", border:"none"               },
-    ghost: { bg:"#fff", fg:N[700], border:`1px solid ${N[300]}` }, /* N[700] on white = 9.5:1 ✅ */
-  };
-  const s = disabled ? { bg:N[100], fg:N[500], border:"none" } : V[v];
-  return (
-    <button onClick={onClick} disabled={disabled} className={disabled?"":"btnhov"}
-      style={{ display:"inline-flex", alignItems:"center", justifyContent:"center", gap:6,
-        padding:sm?"6px 13px":"9px 20px", borderRadius:8,
-        background:s.bg, color:s.fg, border:s.border||"none",
-        fontWeight:500, fontSize:sm?12:13.5, cursor:disabled?"not-allowed":"pointer",
-        width:full?"100%":"auto", fontFamily:"'Plus Jakarta Sans',sans-serif",
-        transition:"all .12s", letterSpacing:"0.01em" }}>
-      {children}
-    </button>
-  );
-};
 
 export const BackBtn = ({ onClick, label="Back" }) => (
   <button onClick={onClick} style={{ display:"inline-flex", alignItems:"center", gap:5,
