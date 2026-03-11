@@ -1,19 +1,9 @@
 import { useState } from "react";
 import { CLASSES, STUDENTS, INIT_NOTES, INIT_CLASS_UPDATES, TX_INIT,
-  NOW_MS, OVER48, UNDER48, DevToggle } from "./constants";
+  INIT_ENROLLMENTS, DevToggle } from "./constants";
 import { ParentView } from "./ParentView";
 import { TeacherView } from "./TeacherView";
 import { AdminView } from "./AdminView";
-
-const INIT_ENROLLMENTS = [
-  { studentId:1, classId:1, enrolledAt:OVER48  },
-  { studentId:1, classId:2, enrolledAt:UNDER48 },
-  { studentId:2, classId:1, enrolledAt:OVER48  },
-  { studentId:3, classId:2, enrolledAt:OVER48  },
-  { studentId:3, classId:5, enrolledAt:OVER48  },
-  { studentId:4, classId:3, enrolledAt:OVER48  },
-  { studentId:5, classId:5, enrolledAt:OVER48  },
-];
 
 export default function App() {
   const [role,setRole]     = useState("Parent");

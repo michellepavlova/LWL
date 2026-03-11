@@ -34,57 +34,13 @@ export { fmt, pct } from "./utils/format";
 /* ─────────────────────────────────────────────
    DATA
 ───────────────────────────────────────────── */
-/* price = per session; semesterWeeks = full semester; semester label */
-export const CLASSES = [
-  { id:1,  name:"Phonics & Spelling",                        subject:"Phonics",        level:"Newbie",       gradeMin:1,gradeMax:2, ageMin:6,ageMax:8,  teacher:"Ms. Sarah",  days:"Mon & Wed", time:"10:00 – 10:45 AM", capacity:4, enrolled:3, price:28, location:"Vancouver", semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:2 },
-  { id:2,  name:"Phonics & Spelling",                        subject:"Phonics",        level:"Beginner",     gradeMin:2,gradeMax:3, ageMin:7,ageMax:9,  teacher:"Ms. Sarah",  days:"Tue & Thu", time:"10:00 – 10:45 AM", capacity:4, enrolled:4, price:28, location:"Richmond",   semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:2 },
-  { id:3,  name:"Early Storytelling",                        subject:"Storytelling",   level:"Newbie",       gradeMin:1,gradeMax:2, ageMin:6,ageMax:8,  teacher:"Mr. David",  days:"Saturday",  time:"9:00 – 9:45 AM",   capacity:4, enrolled:2, price:28, location:"Vancouver", semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:1 },
-  { id:4,  name:"Novel Study & Writing Fundamentals",        subject:"Writing",        level:"Intermediate", gradeMin:4,gradeMax:5, ageMin:9,ageMax:11, teacher:"Mr. David",  days:"Mon & Wed", time:"4:00 – 4:50 PM",   capacity:4, enrolled:3, price:32, location:"Vancouver", semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:2 },
-  { id:5,  name:"Novel Study & Writing Fundamentals",        subject:"Writing",        level:"Advanced",     gradeMin:6,gradeMax:7, ageMin:11,ageMax:13,teacher:"Mr. David",  days:"Tue & Thu", time:"4:00 – 4:50 PM",   capacity:4, enrolled:2, price:35, location:"Richmond",   semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:2 },
-  { id:6,  name:"Confident Communication & Public Speaking", subject:"Public Speaking",level:"Beginner",     gradeMin:2,gradeMax:3, ageMin:7,ageMax:9,  teacher:"Ms. Linda",  days:"Saturday",  time:"10:00 – 10:50 AM", capacity:4, enrolled:1, price:32, location:"Richmond",   semester:"Spring 2025", semesterWeeks:8,  sessionsPerWeek:1 },
-  { id:7,  name:"Confident Communication & Public Speaking", subject:"Public Speaking",level:"Intermediate", gradeMin:4,gradeMax:5, ageMin:9,ageMax:11, teacher:"Ms. Linda",  days:"Sunday",    time:"10:00 – 10:50 AM", capacity:4, enrolled:4, price:32, location:"Vancouver", semester:"Spring 2025", semesterWeeks:8,  sessionsPerWeek:1 },
-  { id:8,  name:"French",                                    subject:"French",         level:"Newbie",       gradeMin:1,gradeMax:2, ageMin:6,ageMax:8,  teacher:"Ms. Claire", days:"Wednesday", time:"11:00 – 11:45 AM", capacity:4, enrolled:2, price:30, location:"Vancouver", semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:1 },
-  { id:9,  name:"French",                                    subject:"French",         level:"Beginner",     gradeMin:2,gradeMax:3, ageMin:7,ageMax:9,  teacher:"Ms. Claire", days:"Thursday",  time:"11:00 – 11:45 AM", capacity:4, enrolled:0, price:30, location:"Richmond",   semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:1 },
-  { id:10, name:"Math",                                      subject:"Math",           level:"Intermediate", gradeMin:4,gradeMax:5, ageMin:9,ageMax:11, teacher:"Mr. James",  days:"Thursday",  time:"3:30 – 4:15 PM",   capacity:4, enrolled:3, price:30, location:"Vancouver", semester:"Spring 2025", semesterWeeks:16, sessionsPerWeek:1 },
-  { id:11, name:"Math",                                      subject:"Math",           level:"Advanced",     gradeMin:6,gradeMax:7, ageMin:11,ageMax:13,teacher:"Mr. James",  days:"Friday",    time:"3:30 – 4:15 PM",   capacity:4, enrolled:1, price:32, location:"Richmond",   semester:"Spring 2025", semesterWeeks:16, sessionsPerWeek:1 },
-  { id:12, name:"Curious Science & STEM Lab",                subject:"Science & STEM", level:"Beginner",     gradeMin:2,gradeMax:3, ageMin:7,ageMax:9,  teacher:"Ms. Priya",  days:"Friday",    time:"10:00 – 10:50 AM", capacity:4, enrolled:0, price:32, location:"Richmond",   semester:"Spring 2025", semesterWeeks:8,  sessionsPerWeek:1 },
-  { id:13, name:"Curious Science & STEM Lab",                subject:"Science & STEM", level:"Advanced",     gradeMin:6,gradeMax:7, ageMin:11,ageMax:13,teacher:"Ms. Priya",  days:"Saturday",  time:"2:00 – 2:50 PM",   capacity:4, enrolled:3, price:35, location:"Vancouver", semester:"Spring 2025", semesterWeeks:8,  sessionsPerWeek:1 },
-  { id:14, name:"SSAT Prep",                                 subject:"Test Prep",      level:"Advanced",     gradeMin:6,gradeMax:7, ageMin:11,ageMax:13,teacher:"Mr. Chen",   days:"Saturday",  time:"10:00 – 11:00 AM", capacity:4, enrolled:4, price:40, location:"Vancouver", semester:"Spring 2025", semesterWeeks:8,  sessionsPerWeek:1 },
-  { id:15, name:"Fine Art Studio",                           subject:"Fine Art",       level:"Newbie",       gradeMin:1,gradeMax:2, ageMin:6,ageMax:8,  teacher:"Ms. Nina",   days:"Sunday",    time:"11:00 – 11:50 AM", capacity:4, enrolled:2, price:28, location:"Richmond",   semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:1 },
-  { id:16, name:"Fine Art Studio",                           subject:"Fine Art",       level:"Intermediate", gradeMin:4,gradeMax:5, ageMin:9,ageMax:11, teacher:"Ms. Nina",   days:"Sunday",    time:"2:00 – 2:50 PM",   capacity:4, enrolled:1, price:30, location:"Vancouver", semester:"Spring 2025", semesterWeeks:12, sessionsPerWeek:1 },
-];
-export const STUDENTS = [
-  { id:1, name:"Aisha Chen",   av:"AC", age:7,  grade:"Gr. 2", color:"#3d7a6e", classIds:[1,2], dob:"Mar 14, 2017", allergies:["Tree nuts"], photoWaiver:true,  emergencyContact:"David Chen · 604-555-0182", school:"Maple Ridge Elementary",   weeksRemaining:9  },
-  { id:2, name:"Marcus Chen",  av:"MC", age:6,  grade:"Gr. 1", color:"#5457a0", classIds:[1],   dob:"Sep 2, 2018",  allergies:[],           photoWaiver:true,  emergencyContact:"David Chen · 604-555-0182", school:"Maple Ridge Elementary",   weeksRemaining:9  },
-  { id:3, name:"Sofia Rivera", av:"SR", age:9,  grade:"Gr. 4", color:"#8a4f3a", classIds:[2,5], dob:"Jun 5, 2015",  allergies:["Peanuts","Dairy"], photoWaiver:false, emergencyContact:"Maria Rivera · 604-555-0341", school:"Richmond Hill School",  weeksRemaining:6  },
-  { id:4, name:"Jordan Kim",   av:"JK", age:8,  grade:"Gr. 3", color:"#7a6030", classIds:[3],   dob:"Nov 20, 2016", allergies:[],           photoWaiver:true,  emergencyContact:"Susan Kim · 604-555-0219",    school:"Westview Academy",         weeksRemaining:11 },
-  { id:5, name:"Priya Nair",   av:"PN", age:10, grade:"Gr. 5", color:"#6b4080", classIds:[5],   dob:"Feb 8, 2014",  allergies:["Sesame"],   photoWaiver:true,  emergencyContact:"Ravi Nair · 604-555-0478",    school:"St. Anne's Elementary",    weeksRemaining:7  },
-];
-export const INIT_CLASS_UPDATES = {
-  1: [{ id:101, classId:1, teacher:"Ms. Sarah", text:"Today we practiced blending short vowel sounds using picture cards — the kids loved it! We also introduced the 'ai' digraph.", date:"Mar 7" }],
-  4: [{ id:102, classId:4, teacher:"Mr. David", text:"This week we started Chapter 3 of our novel. We discussed foreshadowing and students wrote their first prediction paragraphs. Great engagement from everyone!", date:"Mar 6" }],
-};
-
-export const INIT_NOTES = {
-  1:[{ id:1,type:"private",text:"Aisha is a visual learner — use diagrams. Needs encouragement before reading aloud.",date:"Feb 20"},
-     { id:2,type:"shared", text:"Aisha had a wonderful session today! She's showing great confidence with blending sounds.",date:"Feb 27"}],
-  2:[{ id:3,type:"private",text:"Marcus has sensory sensitivities. Seat away from the door. Extra time on tasks.",date:"Jan 30"}],
-  3:[],
-  4:[{ id:4,type:"shared", text:"Jordan is making great progress! Missed last Tuesday — please check homework catch-up.",date:"Mar 1"}],
-  5:[{ id:5,type:"private",text:"Priya is well ahead of grade level. Consider giving her extension activities.",date:"Feb 5"},
-     { id:6,type:"shared", text:"Priya delivered a fantastic story today. She has real flair for narrative!",date:"Mar 3"}],
-};
-export const TX_INIT = [
-  { id:1, date:"Feb 28", desc:"Wallet top-up",                amount:50, type:"credit" },
-  { id:2, date:"Feb 27", desc:"Phonics Foundations – Feb 27", amount:28, type:"debit"  },
-  { id:3, date:"Feb 20", desc:"Wallet top-up",                amount:25, type:"credit" },
-  { id:4, date:"Feb 13", desc:"Storytelling Stars – Feb 13",  amount:32, type:"debit"  },
-];
-export const UPCOMING = [
-  { id:1, classId:1, dow:"Mon", day:"10", time:"10:00 AM", child:"Aisha" },
-  { id:2, classId:2, dow:"Tue", day:"11", time:"2:00 PM",  child:"Aisha" },
-  { id:3, classId:1, dow:"Wed", day:"12", time:"10:00 AM", child:"Aisha" },
-];
+export { CLASSES } from "./data/classes";
+export { STUDENTS } from "./data/students";
+export { INIT_NOTES } from "./data/notes";
+export { INIT_CLASS_UPDATES } from "./data/classUpdates";
+export { TX_INIT } from "./data/transactions";
+export { UPCOMING } from "./data/upcoming";
+export { NOW_MS, OVER48, UNDER48, INIT_ENROLLMENTS } from "./data/enrollments";
 
 export const sortC = list => [...list].sort((a,b)=>pct(b.enrolled,b.capacity)-pct(a.enrolled,a.capacity));
 export const stFor = c => {
@@ -373,25 +329,6 @@ export function DevToggle({ role, setRole, open, setOpen }) {
     </div>
   );
 }
-
-/* ─────────────────────────────────────────────
-   ROOT
-───────────────────────────────────────────── */
-/* INIT_ENROLLMENTS — seed enrollments with realistic dates for the 48h rule demo.
-   enrolledAt is ms timestamp. "Mar 3" entries are >48h ago → eligible for refund.
-   A newly booked class would use Date.now() → within 48h → no refund.          */
-export const NOW_MS  = new Date("2026-03-10T10:00:00").getTime();
-export const OVER48  = NOW_MS - (72 * 3600 * 1000); /* 3 days ago — refund eligible   */
-export const UNDER48 = NOW_MS - (12 * 3600 * 1000); /* 12 hours ago — no refund       */
-const INIT_ENROLLMENTS = [
-  { studentId:1, classId:1, enrolledAt:OVER48  },
-  { studentId:1, classId:2, enrolledAt:UNDER48 },
-  { studentId:2, classId:1, enrolledAt:OVER48  },
-  { studentId:3, classId:2, enrolledAt:OVER48  },
-  { studentId:3, classId:5, enrolledAt:OVER48  },
-  { studentId:4, classId:3, enrolledAt:OVER48  },
-  { studentId:5, classId:5, enrolledAt:OVER48  },
-];
 
 export const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap');
